@@ -20,6 +20,9 @@ About 900 videos and Shorts as of December 2026.
 This repository holds the script-writing core (steps 1–4), written as a small demo of the full private system.
 
 ## 🧠 AI engineering concepts used
+
+![AI engineering and agentic features](docs/ai_features.png)
+
 | Concept | How it is used here | In this repo? |
 |---|---|:-:|
 | Retrieval-augmented generation (RAG) | Article text is fetched by search and put into the prompt (keyword search, no vector database) | ✅ |
