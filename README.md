@@ -64,3 +64,6 @@ Needs Python 3 only, no extra packages.
 
 ## Limits
 The fact check only compares the script with its source, so it can miss errors in the source itself. AI tools helped write this code.
+
+## Diagrams
+Both images are drawn in code with Python and Pillow (`diagrams/`). To redraw: `pip install pillow`, then `python diagrams/ai_features.py` from the repo root (uses Windows Segoe UI fonts).
