@@ -1,44 +1,41 @@
 # AI Content Automation
 
-A small pipeline that turns a topic into a fact-checked video script.
+![Pipeline: topic, source, write, check, create, publish](docs/banner.png)
 
-```mermaid
-flowchart LR
-  A[Topic] --> B[Fetch source text]
-  B --> C[LLM writes script]
-  C --> D[LLM fact-check vs source]
-  D -- unsupported claims --> C
-  D -- approved --> E[script.json]
+A system that turns a story topic into a narrated video. It runs a real Hindi story channel:
+
+### 📺 [Watch the OMMM channel on YouTube](https://www.youtube.com/channel/UCKdUnX3hSh_26saxxSoMFCQ)
+About 900 videos and Shorts as of December 2026.
+
+## How it works
+| Step | What happens | In this repo? |
+|---|---|:-:|
+| 1. Topic | Pick the next story | ✅ |
+| 2. Source | Collect real article text from Wikipedia | ✅ |
+| 3. Write | An AI writes the script using only that text | ✅ |
+| 4. Check | A second AI pass lists unsupported claims; the script is rewritten | ✅ |
+| 5. Create | Images (Google Flow) and voice-over are generated | — |
+| 6. Publish | The video is rendered and uploaded to YouTube | — |
+
+This repository holds the script-writing core (steps 1–4), written as a small demo of the full private system.
+
+## 🎬 Explainer videos
+- [English (42 s)](docs/explainer.mp4)
+- [हिन्दी / Hindi (51 s)](docs/explainer_hi.mp4)
+
+## ▶️ Run it
+```bash
+python pipeline.py --test                 # offline self-check, no AI needed
+
+export LLM_CMD="your-llm-cli --print"     # any CLI: prompt on stdin, JSON on stdout
+python pipeline.py "Chandrayaan-3"        # writes script.json
 ```
-
-## Why it is built this way
-- **Grounding:** the writer only sees real article text.
-- **Review loop:** a second prompt checks the draft; it is rewritten up to 4 times and never passed unapproved.
-- **Swappable model:** any CLI that reads a prompt and prints JSON works (`LLM_CMD`).
-
-## Run
-```
-python pipeline.py --test
-export LLM_CMD="your-llm-cli --print"
-python pipeline.py "Chandrayaan-3"
-```
-
-## Scope
-This repository is the script-writing core. The full private system it comes from also generates
-images and voice-over, builds the video and uploads it to YouTube.
-
-## Limits
-The check is only as good as the source and the model, so read the script before publishing it.
+Needs Python 3 only, no extra packages.
 
 ## What I learned
-- Models get renamed and tools crash; discover and fall back instead of hard-coding.
-- A wrong source causes more failures than a weak writer.
-- An automated reviewer can pass a refusal message; add plain code guards as well.
+- **Tools change without warning.** Models get renamed and programs crash, so discover them and keep fallbacks.
+- **A bad source makes a bad script.** Most failures came from the wrong article, not the writer.
+- **AI checking AI is not enough.** A refusal message once passed review, so plain code guards are needed too.
 
-## Image and video generation
-In the full system an MCP server connects the agent to Google Flow for images and Veo video. That code is not part of this repository.
-
-## Explainer video
-[docs/explainer.mp4](docs/explainer.mp4) (42 s, whiteboard style, generated with code)
-
-Hindi voice: [docs/explainer_hi.mp4](docs/explainer_hi.mp4) (51 s)
+## Limits
+The fact check only compares the script with its source, so it can miss errors in the source itself. AI tools helped write this code.
