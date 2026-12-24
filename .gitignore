@@ -1,0 +1,6 @@
+__pycache__/
+script.json
+jobs/
+flow_videos*/
+*.mp4
+!docs/*.mp4
