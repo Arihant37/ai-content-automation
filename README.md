@@ -19,6 +19,28 @@ About 900 videos and Shorts as of December 2026.
 
 This repository holds the script-writing core (steps 1–4), written as a small demo of the full private system.
 
+## 🧠 AI engineering concepts used
+| Concept | How it is used here | In this repo? |
+|---|---|:-:|
+| Retrieval-augmented generation (RAG) | Article text is fetched by search and put into the prompt (keyword search, no vector database) | ✅ |
+| Grounding | The writer is told to use only the fetched source | ✅ |
+| LLM as judge | A second prompt checks each draft against the source | ✅ |
+| Self-refinement loop | Rejected claims are fed back into the next draft, up to 4 rounds | ✅ |
+| Structured output | Models return JSON that the code parses | ✅ |
+| Guardrails | No usable source or no approval means no script | ✅ |
+| Model-agnostic design | Any command-line LLM plugs in through `LLM_CMD` | ✅ |
+| Model fallback | If one model fails or is renamed, the next one is found and used | — |
+| Agents and tool use (MCP) | A Model Context Protocol server lets an agent drive image and video generation | — |
+| Generative media | Text-to-image, Veo video and text-to-speech | — |
+
+## 🔌 APIs and services
+| Used for | Service | In this repo? |
+|---|---|:-:|
+| Source text | Wikipedia (MediaWiki) API | ✅ |
+| Upload | YouTube Data API | — |
+| Images and video | Google Flow (browser automation, not an API) | — |
+| Voice-over | Edge text-to-speech | — |
+
 ## 🎬 Explainer videos
 - [English (42 s)](docs/explainer.mp4)
 - [हिन्दी / Hindi (51 s)](docs/explainer_hi.mp4)
